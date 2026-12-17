@@ -15,6 +15,7 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-secret-key-change-me")
 
 DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
 
+
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
@@ -22,10 +23,20 @@ ALLOWED_HOSTS = [
     "edu-track-administration-portal-o9pu-3vtccqvht.vercel.app",
 ]
 
+# Automatically allow the current Vercel deployment hostname
+VERCEL_URL = os.getenv("VERCEL_URL")
+
+if VERCEL_URL:
+    ALLOWED_HOSTS.append(VERCEL_URL)
+
 CSRF_TRUSTED_ORIGINS = [
     "https://edu-track-administration-portal-o9p-black.vercel.app",
     "https://edu-track-administration-portal-o9pu-3vtccqvht.vercel.app",
 ]
+
+if VERCEL_URL:
+    CSRF_TRUSTED_ORIGINS.append(f"https://{VERCEL_URL}")
+
 
 
 INSTALLED_APPS = [
