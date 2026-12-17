@@ -70,13 +70,37 @@ TEMPLATES = [
 WSGI_APPLICATION = "student_enrollment.wsgi.application"
 
 
-default_db_url = f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
-DATABASE_URL = os.getenv("DATABASE_URL", default_db_url)
-DATABASES = {
-    "default": dj_database_url.parse(
-        DATABASE_URL,
-        conn_max_age=600,
-        ssl_require=os.getenv("DB_SSL_REQUIRE", "False").lower() == "true",
+
+# =====================================
+# DATABASE CONFIGURATION
+# =====================================
+
+from django.core.exceptions import ImproperlyConfigured
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if os.getenv("VERCEL") and not DATABASE_URL:
+    raise ImproperlyConfigured(
+        "DATABASE_URL must be configured on Vercel."
+    )
+
+if DATABASE_URL:
+    DATABASES = {
+        "default": dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=0,
+            ssl_require=True,
+        )
+    }
+else:
+    # Local development only
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
+
     )
 }
 
