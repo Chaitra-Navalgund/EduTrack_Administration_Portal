@@ -101,9 +101,6 @@ else:
         }
     }
 
-    )
-}
-
 
 AUTH_PASSWORD_VALIDATORS = [
     {
